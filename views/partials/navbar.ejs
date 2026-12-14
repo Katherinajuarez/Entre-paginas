@@ -1,0 +1,48 @@
+<header class="nav">
+    <% if (datos.activar) { %>     
+    <div class="header__navbar-logo">
+        <a href="/"><img src="/img/logo-doble.png"  class="logo" alt="logo-essenciana"></a>
+    </div>
+    <% } else {  %>
+    <div class="header__navbar-logo">
+        <a href="/"><img src="/img/logo-doble.png"  class="logo" alt="logo-essenciana"></a>
+    </div>
+    <div class="box-input">
+        <form class="search-bar" action="/products/search" method="GET">
+            <input class="input-search" type="search" id="search" name="search" placeholder="Buscar productos, marcas"/>
+            <button class="button-search"><i class="fa-solid fa-magnifying-glass"></i></button> 
+        </form>
+    </div>
+    <div class="header__navbar-items">
+        <ul class="nav-menu">
+            <li>
+                <a href="/users/login">
+                    <% if (locals.isLogged) { %>
+                        Hola, <%= locals.userLogged.first_name %>
+                    <% } else { %>
+                        <i class="fas fa-user icons-style"></i> <span class="span-nav">Usuario</span>
+                    <% } %>
+                </a>
+                <ul>
+                    <% if(locals.isLogged){ %>
+                        <li><a class="user-perfil" href="/users/profile">Perfil</a></li>
+                        <li>
+                            <form action="/users/logout" method="POST">
+                                <button class="button-logout" type="submit"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+                            </form>
+                        </li>
+                    <% }else{ %>
+                        <li><a class="items-nav" href="/users/login">Ingresar</a></li>
+                        <li><a class="items-nav" href="/users/register">Registrarse</a></li>
+                    <% } %>
+                </ul>
+            </li>
+            <li><a href="/products/cart"><i class="fa-solid fa-cart-shopping icons-style"></i><span class="span-nav">Carrito</span></a></li>
+            <% if (isAdmin) { %>
+            <li><a href="/products/admin"><i class="fa-solid fa-gear icons-style"></i><span class="span-nav">Admin</span></a></li>
+            <% } %>
+        </ul>
+    </div>
+<% } %>
+</header>
+

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../partials/head.ejs',{'datos':datos.activar}) %>
+    <title>Creación de productos</title>
+</head>
+<body>
+
+    <%- include('../partials/navbar.ejs') %>
+
+    <div class="login-box">
+    <form class="register__form" action="/products/create"  method="POST" enctype="multipart/form-data" id="form-create">
+        <div>
+            <label for="nombreProducto">Nombre del Libro:<span class="register__required--red">*</span></label>
+            <input type="text" id="nombreProducto" name="name" value="<%= locals.oldData ? oldData.name : null %>" autofocus minlength="6">
+                <div class="error-message" id="errName">
+                    <% if (locals.errors && errors.name) { %>
+                        <%= errors.name.msg %>
+                    <% } %>
+                </div>
+        </div>
+        <div>
+            <label for="autorProducto">Autor del Libro:<span class="register__required--red">*</span></label>
+            <input type="text" id="autorProducto" name="author" value="<%= locals.oldData ? oldData.author : null %>" autofocus minlength="6">
+                <div class="error-message" id="errName">
+                    <% if (locals.errors && errors.author) { %>
+                        <%= errors.author.msg %> 
+                    <% } %>
+                </div>
+        </div>
+
+        <div>
+            <label for="category">Categoria:<span class="register__required--red">*</span></label>
+            <select name="category" id="categoriaProducto" value="<%= locals.oldData ? oldData.category : null %>">
+                <option value="1">Programacion</option>
+                <option value="2">Economia</option>
+                <option value="3">Psicologia</option>
+                <option value="4">Ficcion</option>
+                <option value="5">Educacion</option>
+            </select>
+                <div class="error-message" id="errCategory">
+                </div>
+        </div>
+
+        <div>
+            <label for="stock">Stock:<span class="register__required--red">*</span></label>
+            <input type="number" id="stock" name="stock" value="<%= locals.oldData ? oldData.stock : null %>" min="0">
+                <div class="error-message" id="errStock">
+                    <% if (locals.errors && errors.stock) { %>
+                        <%= errors.stock.msg %>
+                    <% } %>
+                </div>
+        </div>
+
+        <div>
+            <label for="imagenProducto">Imagen:</label>
+            <input type="file" id="imgProducto" name="image">
+                <div class="error-message" id="errImage">
+                    <% if (locals.errors && errors.image) { %>
+                        <%= errors.image.msg %>
+                    <% } %>
+                </div>
+        </div>
+
+        <div>
+            <label for="precioProducto">Precio:<span class="register__required--red">*</span></label>
+            <input type="number" name="price" id="precioProducto" value="<%= locals.oldData ? oldData.price : null %>" min="0">
+                <div class="error-message" id="errPrice">
+                    <% if (locals.errors && errors.price) { %>
+                        <%= errors.price.msg %>
+                    <% } %>
+                </div>
+        </div>
+
+        <div>
+            <label for="descripcionProducto">Descripción:<span class="register__required--red">*</span></label>
+            <textarea name="description" id="descripcionProducto" minlength="10"><%= locals.oldData ? oldData.description : null %></textarea>
+                <div class="error-message" id="errDescription">
+                    <% if (locals.errors && errors.description) { %>
+                        <%= errors.description.msg %>
+                    <% } %>
+                </div>
+        </div>
+
+        <div class="button-container">
+            <button type="submit">Agregar</button>
+        </div>
+    </form>
+    </div>
+    <script src="/js/validationCreateProduct.js" defer></script>
+</body>
+</html>
