@@ -51,7 +51,7 @@ Este proyecto fue desarrollado como trabajo integrador grupal (**Grupo 8**) para
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone <URL_DE_TU_REPOSITORIO>
+   git clone <https://github.com/Katherinajuarez/Entre-paginas>
    ```
 2. **Instalar dependencias:**
    ```bash
